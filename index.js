@@ -45,6 +45,15 @@ async function run() {
     //   const user = usersCollection.findOne()
     // });
 
+    // post quote
+
+    app.post("/add-quote", async (req, res) => {
+      const quote = req.body;
+      const result = await quotesCollection.insertOne(quote);
+      res.send(result);
+    });
+
+
     // registerd user data stored in db
     app.post("/users", async (req, res) => {
       const email = req.body.email;
